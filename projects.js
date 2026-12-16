@@ -41,29 +41,28 @@ const PROJECTS = [
   },
   {
     slug: 'astra-cgra',
-    title: 'HELIOS tools for the ASTRA reconfigurable array',
+    title: 'ASTRA and Helios for the Square Kilometre Array',
     org: 'EPFL ESL / SEAMS',
-    role: 'Research Assistant',
+    role: 'Research team member',
     years: '2026',
-    tech: ['MLIR', 'Python', 'ILP', 'CGRA'],
+    tech: ['CGRA', 'C', 'Compigra', 'Helios IDE', 'FPGA'],
     links: [
-      { label: 'EPFL project overview and video', href: 'https://www.epfl.ch/labs/esl/a-dreamy-solution-for-the-square-kilometer-array/' },
-      { label: 'Compigra on GitHub', href: 'https://github.com/esl-epfl/Compigra' }
+      { label: 'Read the EPFL article and watch the video', href: 'https://www.epfl.ch/labs/esl/a-dreamy-solution-for-the-square-kilometer-array/' }
     ],
-    summary: 'I worked on the compiler, IDE and command-line tools for ASTRA. The lab is studying how to use this architecture for radio imaging at the Square Kilometre Array.',
+    summary: 'At EPFL’s Embedded Systems Laboratory, I contributed to ASTRA and Helios as part of the SEAMS team. We’re exploring how to process data for the Square Kilometre Array’s imaging pipelines.',
     study: {
       problem:
-        'ASTRA uses coarse-grained reconfigurable arrays (CGRAs). If we change the size of an array or the connections between processing elements, can we still run the same kernel efficiently? To compare designs, we need to map the kernel onto each one and see what schedule the compiler can find.',
+        'DREAMY is the team’s hardware and software platform. Its hardware, ASTRA, groups coarse-grained reconfigurable arrays (CGRAs) into tiles. Each cell in an array can change what it computes on every clock cycle.',
       build: [
-        'I contributed to Compigra, the lab’s MLIR-based compiler. It maps operations onto processing elements, routes data between them and schedules loop iterations.',
-        'I built an IDE and command-line tools for compiling kernels, inspecting the mapping and checking the results.',
-        'I wrote astrapy, a Python library for running the same experiment across a range of array configurations.'
+        'Compigra compiles C code for ASTRA.',
+        'With the Helios IDE, we can test and debug a function in a simulator and check the results on an FPGA.'
       ],
-      figures: [
-        { diagram: 'astra-toolchain', caption: 'The mapper reports whether the kernel fits, how often it can start a new iteration and how much of the array it uses.' }
-      ],
+      outcomeLabel: 'Matrix multiplication',
       outcome:
-        'With astrapy I can vary the array size and interconnect in a script and compare the resulting schedules. I presented our work on CGRA programmability and energy efficiency at SwissChips 2026.'
+        'For general matrix multiplication (GEMM), the team reported a 3.98× speedup using four CGRAs compared with one.',
+      limitsLabel: 'Project video',
+      limits:
+        'I made the video in EPFL’s article. It shows one example of ASTRA with a 4 × 4 array. I used Blender for the 3D design and AI for the voice-over and transitions.'
     }
   },
   {
