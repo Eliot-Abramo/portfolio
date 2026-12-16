@@ -153,7 +153,6 @@ section { padding-bottom: 5rem; }
 /* Never grows past its own text, so the space left over for the circle starts
    at the end of the writing rather than at some invisible column edge. */
 .intro-text { flex: 0 1 auto; }
-.intro-text .standfirst { margin-bottom: 0; }
 
 .intro-portrait {
   flex: 1 1 auto;
@@ -187,34 +186,14 @@ section { padding-bottom: 5rem; }
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.4;
   max-width: 46ch;
-  margin: 0 0 3.5rem;
+  margin: 0;
   color: var(--ink);
 }
 
-.hero .standfirst .muted { color: var(--ink-2); }
-
-/* Dated fact list. Every row anchored to a year — the whole point. */
-.facts {
-  border-top: var(--rule-w) solid var(--rule);
-  max-width: 780px;
-}
-.facts .row {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1.5rem;
-  padding: .85rem 0;
-  border-bottom: var(--rule-w) solid var(--rule);
-  align-items: baseline;
-}
-.facts .when {
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .08em;
+.hero .availability {
   color: var(--ink-2);
-  text-transform: uppercase;
+  margin: 1rem 0 1.75rem;
 }
-.facts .what { font-size: .95rem; }
-.facts .what .org { color: var(--ink-2); }
 
 /* ------------------------------------------------------- work index rows */
 
@@ -420,7 +399,7 @@ figcaption {
 }
 figcaption .fig-num { color: var(--signal); }
 
-/* A figure we know is missing — stated, not faked. */
+/* Missing diagram fallback */
 .fig-gap {
   border: var(--rule-w) dashed var(--rule);
   padding: 2.5rem 1.5rem;
@@ -551,16 +530,17 @@ button.link {
   .index-row { grid-template-columns: 2.25rem 1fr; }
   .index-tech, .index-meta { display: none; }
   .block { grid-template-columns: 1fr; gap: .75rem; }
-  .facts .row { grid-template-columns: 6rem 1fr; gap: 1rem; }
 }
 
 @media (max-width: 600px) {
   :root { --gutter: 18px; }
   .hero { padding-top: 3.5rem; padding-bottom: 2.5rem; }
   .site-header .wrap { flex-direction: column; align-items: flex-start; padding-top: .75rem; padding-bottom: .75rem; }
-  .site-header nav { gap: 1rem; }
-  .facts .row { grid-template-columns: 1fr; gap: .2rem; }
-  .meta-strip { grid-template-columns: 1fr 1fr; }
+  .site-header nav { gap: clamp(.6rem, 3.8vw, 1rem); }
+  .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specs th { width: 42%; }
+  .specs th, .specs td, .meta-strip dd, .study-header h1 { overflow-wrap: anywhere; }
+  .intro .link-row { gap: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -579,14 +559,11 @@ button.link {
 
 
 /* ============================================================================
-   ADDITIONS — proof strip, inline diagrams, index metadata, limits block.
+   ADDITIONS — project highlights, inline diagrams and index metadata.
    Same grid, same single signal colour; nothing new invented.
    ========================================================================== */
 
 /* ------------------------------------------------------------ proof strip */
-/* Four numbers, above the fold. Each carries a unit and an attribution,
-   because a number without either is decoration. */
-
 .proof {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -594,27 +571,30 @@ button.link {
   border-bottom: var(--rule-w) solid var(--rule);
   margin-top: 3rem;
 }
-.proof > div {
+.proof > a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
   padding: 1.6rem 1.6rem 1.7rem;
   border-left: var(--rule-w) solid var(--rule);
 }
-.proof > div:first-child { border-left: 0; padding-left: 0; }
+.proof > a:first-child { border-left: 0; padding-left: 0; }
 
 .proof .figure {
   display: block;
   font-family: var(--mono);
-  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
   letter-spacing: -.02em;
   line-height: 1;
   margin-bottom: .8rem;
 }
-.proof .figure .unit { font-size: .55em; color: var(--ink-2); letter-spacing: 0; }
-.proof .label { font-size: .85rem; line-height: 1.45; color: var(--ink); margin: 0; }
+.proof > a:hover .figure { color: var(--signal); }
+.proof .label { flex-grow: 1; font-size: .92rem; line-height: 1.45; color: var(--ink); margin: 0; }
 .proof .src {
   display: block;
   margin-top: .7rem;
   font-family: var(--mono);
-  font-size: .64rem;
+  font-size: .7rem;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--signal);
@@ -668,53 +648,21 @@ figure.fig-diagram { margin-bottom: 2.5rem; }
   padding: .18em .55em .22em;
 }
 
-/* ----------------------------------------------------------- limits block */
-/* Stating what a result does not show is the most credible paragraph on a
-   project page, so it is set apart rather than buried. */
-
-.block .body p.limits {
-  border-left: 2px solid var(--signal);
-  padding-left: 1.1rem;
-  color: var(--ink-2);
-}
-
-/* ------------------------------------------------------------- looking for */
-
-.seeking { border-top: var(--rule-w) solid var(--rule); max-width: 820px; }
-.seeking .row {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 1.5rem;
-  padding: .9rem 0;
-  border-bottom: var(--rule-w) solid var(--rule);
-  align-items: baseline;
-}
-.seeking .k {
-  font-family: var(--mono);
-  font-size: .7rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.seeking .v { font-size: .95rem; }
-
 /* ------------------------------------------------- responsive: additions */
 
 @media (max-width: 900px) {
   .proof { grid-template-columns: 1fr 1fr; }
-  .proof > div { border-left: 0; padding-left: 0; }
-  .proof > div:nth-child(2n) { padding-left: 1.6rem; border-left: var(--rule-w) solid var(--rule); }
-  .proof > div:nth-child(-n+2) { border-bottom: var(--rule-w) solid var(--rule); }
-  .seeking .row { grid-template-columns: 8rem 1fr; gap: 1rem; }
+  .proof > a { border-left: 0; padding-left: 0; }
+  .proof > a:nth-child(2n) { padding-left: 1.6rem; border-left: var(--rule-w) solid var(--rule); }
+  .proof > a:nth-child(-n+2) { border-bottom: var(--rule-w) solid var(--rule); }
 }
 
 @media (max-width: 600px) {
   .proof { grid-template-columns: 1fr; }
-  .proof > div { border-left: 0; padding: 1.25rem 0; border-bottom: var(--rule-w) solid var(--rule); }
-  .proof > div:last-child { border-bottom: 0; }
-  .proof > div:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .proof > a { border-left: 0; padding: 1.25rem 0; border-bottom: var(--rule-w) solid var(--rule); }
+  .proof > a:last-child { border-bottom: 0; }
+  .proof > a:nth-child(2n) { padding-left: 0; border-left: 0; }
   .fig-canvas, [data-diagram] { padding: 1rem .75rem; }
-  .seeking .row { grid-template-columns: 1fr; gap: .2rem; }
 }
 
 /* A lede paragraph pair under a section head — prose measure, no label rail. */
@@ -725,8 +673,7 @@ figure.fig-diagram { margin-bottom: 2.5rem; }
 
 /* ------------------------------------------------------ technical notes */
 
-/* Three figures at the head of a note. Same idea as .proof on the index,
-   but sized for a page where the number is the argument rather than a badge. */
+/* Key measurements at the head of a note. */
 .keynums {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

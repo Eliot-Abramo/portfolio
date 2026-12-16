@@ -10,7 +10,7 @@
   ));
 
   const NAV = [
-    ['index.html', 'Index'],
+    ['index.html', 'Home'],
     ['work.html', 'Work'],
     ['notes.html', 'Notes'],
     ['about.html', 'About'],
@@ -59,7 +59,7 @@
     const num = String(n).padStart(2, '0');
     const meta = esc(p.years || '');
     const tech = (p.tech || []).map(esc).join(' · ');
-    const stub = !p.study;
+    const stub = !p.study && !p.repo;
     const org = p.org ? `<span class="index-org">${esc(p.org)}</span>` : '';
     const tag = p.status ? `<span class="index-status">${esc(p.status)}</span>` : '';
 
@@ -77,18 +77,12 @@
       const div = document.createElement('div');
       div.className = 'index-row stub';
       div.innerHTML = inner;
-      // Say plainly that it is not written up yet rather than linking nowhere.
-      if (p.note) {
-        div.querySelector('.index-summary').insertAdjacentHTML(
-          'beforeend', ` <span style="opacity:.65">(${esc(p.note)})</span>`
-        );
-      }
       return div;
     }
 
     const a = document.createElement('a');
     a.className = 'index-row';
-    a.href = 'project.html?p=' + encodeURIComponent(p.slug);
+    a.href = p.study ? 'project.html?p=' + encodeURIComponent(p.slug) : p.repo;
     a.innerHTML = inner;
     return a;
   }
@@ -133,13 +127,6 @@
                 </figure>`;
       }
 
-      if (f.gap) {
-        // A figure we know is missing. Stated, not faked.
-        return `<figure>
-                  <div class="fig-gap">Figure not yet published</div>
-                  <figcaption>${n} — ${esc(f.gap)}</figcaption>
-                </figure>`;
-      }
       return `<figure>
                 <img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy">
                 <figcaption>${n} — ${esc(f.caption)}</figcaption>
@@ -171,12 +158,13 @@
 
     const s = p.study;
     document.title = p.title + ' — Eliot Abramo';
+    document.querySelector('meta[name="description"]').content = p.summary;
 
     const meta = [
       ['Role', p.role],
       ['Organisation', p.org],
-      ['Years', p.years],
-      ['Stack', (p.tech || []).join(', ')]
+      ['Date', p.years],
+      ['Tools and technology', (p.tech || []).join(', ')]
     ].filter(([, v]) => v)
      .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
@@ -191,18 +179,18 @@
     mount.innerHTML =
       `<div class="wrap">
          <div class="study-header">
-           <p class="eyebrow">${esc(p.org || 'Project')} · ${esc(p.years || '')}</p>
+           <p class="eyebrow">${esc([p.org, p.years].filter(Boolean).join(' · '))}</p>
            <h1>${esc(p.title)}</h1>
            <p class="deck">${esc(p.summary)}</p>
          </div>
          <dl class="meta-strip">${meta}</dl>
-         ${block('The problem', s.problem ? `<p>${esc(s.problem)}</p>` : '')}
+         ${block('Background', s.problem ? `<p>${esc(s.problem)}</p>` : '')}
          ${block('Constraints', list(s.constraints))}
-         ${block('What I built', list(s.build))}
-         ${block('Numbers', specs(s.specs))}
+         ${block('Implementation', list(s.build))}
+         ${block('Specifications', specs(s.specs))}
          ${block('Figures', figures(s.figures))}
-         ${block('Outcome', s.outcome ? `<p>${esc(s.outcome)}</p>` : '')}
-         ${block('What this does not show', s.limits ? `<p class="limits">${esc(s.limits)}</p>` : '')}
+         ${block(s.outcomeLabel || 'Results', s.outcome ? `<p>${esc(s.outcome)}</p>` : '')}
+         ${block(s.limitsLabel || 'Scope', s.limits ? `<p>${esc(s.limits)}</p>` : '')}
          <section class="block">
            <h2>Links</h2>
            <div class="body">

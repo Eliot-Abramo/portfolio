@@ -73,75 +73,11 @@ const DIAGRAMS = {
 
 
 /* -------------------------------------------------------------------------
-   Capability stack — the argument the whole site is making, in one picture:
-   the same person works at every layer from wave physics to the compiler.
-   ------------------------------------------------------------------------- */
-'capability-stack': `
-<svg viewBox="0 0 900 372" role="img" xmlns="http://www.w3.org/2000/svg"
-     aria-label="Five layers of a hardware stack, from device physics up to the compiler, each annotated with the work done at that layer.">
-  <defs>
-    <marker id="d-arrow-up" viewBox="0 0 10 10" refX="5" refY="9"
-            markerWidth="7" markerHeight="7" orient="auto">
-      <polygon points="5,0 10,10 0,10" fill="var(--signal)"/>
-    </marker>
-  </defs>
-
-  <!-- spine -->
-  <line x1="14" y1="352" x2="14" y2="24" stroke="var(--signal)" stroke-width="1.5"
-        marker-end="url(#d-arrow-up)"/>
-  <text x="8" y="200" font-size="10.5" fill="var(--signal)" letter-spacing="1.6"
-        text-anchor="middle" transform="rotate(-90 8 200)"
-        font-family="IBM Plex Mono, monospace">ABSTRACTION</text>
-
-  <!-- row 5 : compiler -->
-  <rect x="38" y="16" width="848" height="62" fill="var(--paper-2)" stroke="var(--rule)"/>
-  <text x="56" y="42" font-size="14" fill="currentColor" font-weight="500">Compiler and toolchain</text>
-  <text x="56" y="62" font-size="11.5" fill="currentColor" opacity=".62"
-        font-family="IBM Plex Mono, monospace">Compigra (MLIR → CGRA assembly) · astrapy design-space exploration · HELIOS · DMA engine</text>
-  <text x="868" y="42" font-size="10.5" fill="var(--signal)" text-anchor="end"
-        letter-spacing="1.2" font-family="IBM Plex Mono, monospace">EPFL ESL / SEAMS</text>
-
-  <!-- row 4 : rtl -->
-  <rect x="38" y="86" width="848" height="62" fill="var(--paper-2)" stroke="var(--rule)"/>
-  <text x="56" y="112" font-size="14" fill="currentColor" font-weight="500">RTL and HLS fabric</text>
-  <text x="56" y="132" font-size="11.5" fill="currentColor" opacity=".62"
-        font-family="IBM Plex Mono, monospace">Versal AI Engine streaming path · HLS FFT and convolution accelerators · VHDL fractal core</text>
-  <text x="868" y="112" font-size="10.5" fill="var(--signal)" text-anchor="end"
-        letter-spacing="1.2" font-family="IBM Plex Mono, monospace">CERN · EPFL</text>
-
-  <!-- row 3 : firmware -->
-  <rect x="38" y="156" width="848" height="62" fill="var(--paper-2)" stroke="var(--rule)"/>
-  <text x="56" y="182" font-size="14" fill="currentColor" font-weight="500">Firmware and real-time software</text>
-  <text x="56" y="202" font-size="11.5" fill="currentColor" opacity=".62"
-        font-family="IBM Plex Mono, monospace">Flight software in C and Rust · ROS 2 ↔ MCU bridge · CAN / SPI / UART transport stacks</text>
-  <text x="868" y="182" font-size="10.5" fill="var(--signal)" text-anchor="end"
-        letter-spacing="1.2" font-family="IBM Plex Mono, monospace">SpaceLocker · Xplore</text>
-
-  <!-- row 2 : board -->
-  <rect x="38" y="226" width="848" height="62" fill="var(--paper-2)" stroke="var(--rule)"/>
-  <text x="56" y="252" font-size="14" fill="currentColor" font-weight="500">Board, power and qualification</text>
-  <text x="56" y="272" font-size="11.5" fill="currentColor" opacity=".62"
-        font-family="IBM Plex Mono, monospace">ECSS payload electronics · analog safing logic · 96-channel HV switching · KiCad tooling</text>
-  <text x="868" y="252" font-size="10.5" fill="var(--signal)" text-anchor="end"
-        letter-spacing="1.2" font-family="IBM Plex Mono, monospace">SpaceLocker</text>
-
-  <!-- row 1 : physics -->
-  <rect x="38" y="296" width="848" height="62" fill="var(--paper-2)" stroke="var(--rule)"/>
-  <text x="56" y="322" font-size="14" fill="currentColor" font-weight="500">Device and wave physics</text>
-  <text x="56" y="342" font-size="11.5" fill="currentColor" opacity=".62"
-        font-family="IBM Plex Mono, monospace">2.4 GHz PIN-diode metasurface · optical GELU activation · 5.8 GHz phased array</text>
-  <text x="868" y="322" font-size="10.5" fill="var(--signal)" text-anchor="end"
-        letter-spacing="1.2" font-family="IBM Plex Mono, monospace">EPFL LWE</text>
-</svg>`,
-
-/* -------------------------------------------------------------------------
-   CMS L1 — the streaming path, and where the two latency probes sit.
-   The claim: both probes are in the PL domain, so the measured number is a
-   round trip through the AIE array, not a one-way estimate.
+   CMS data path for the transformer graph.
    ------------------------------------------------------------------------- */
 'cms-datapath': `
-<svg viewBox="0 0 960 336" role="img" xmlns="http://www.w3.org/2000/svg"
-     aria-label="Data path from the processing system through programmable-logic FIFOs, broadcast to two AI Engine inputs, through the AI Engine array and back out, with two latency probes both placed in the programmable-logic domain.">
+<svg viewBox="0 0 960 270" role="img" xmlns="http://www.w3.org/2000/svg"
+     aria-label="One DMA read feeds a broadcast stage and 13 independent input FIFOs. The AI Engine graph returns one stream through an output FIFO. Probes A and B timestamp transfers on the same clock.">
   <defs>
     <marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5"
             markerWidth="7" markerHeight="7" orient="auto">
@@ -159,15 +95,15 @@ const DIAGRAMS = {
   <line x1="712" y1="34" x2="712" y2="252" stroke="var(--rule)" stroke-width="1"
         stroke-dasharray="4 4"/>
   <text x="250" y="28" font-size="10" fill="currentColor" opacity=".5" text-anchor="middle"
-        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">PL CLOCK DOMAIN</text>
+        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">PL · 360 MHz</text>
   <text x="591" y="28" font-size="10" fill="currentColor" opacity=".5" text-anchor="middle"
-        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">AIE DOMAIN</text>
+        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">PLIO · 400 MHz</text>
   <text x="836" y="28" font-size="10" fill="currentColor" opacity=".5" text-anchor="middle"
-        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">PL CLOCK DOMAIN</text>
+        letter-spacing="1.4" font-family="IBM Plex Mono, monospace">PL · 360 MHz</text>
 
   <!-- PS in -->
   <rect x="16" y="112" width="86" height="52" fill="var(--paper-2)" stroke="currentColor"/>
-  <text x="59" y="134" font-size="12" fill="currentColor" text-anchor="middle">PS</text>
+  <text x="59" y="134" font-size="12" fill="currentColor" text-anchor="middle">DMA</text>
   <text x="59" y="150" font-size="10" fill="currentColor" opacity=".6" text-anchor="middle"
         font-family="IBM Plex Mono, monospace">DDR</text>
 
@@ -177,29 +113,16 @@ const DIAGRAMS = {
   <text x="152" y="142" font-size="9" fill="var(--signal)" text-anchor="middle"
         font-family="IBM Plex Mono, monospace">A</text>
 
-  <!-- input FIFO -->
-  <line x1="162" y1="138" x2="192" y2="138" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
-  <rect x="194" y="106" width="128" height="64" fill="var(--paper-2)" stroke="currentColor"/>
-  <text x="258" y="128" font-size="12" fill="currentColor" text-anchor="middle">axis_fifo_core</text>
-  <text x="258" y="144" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">dual-clock, async CDC</text>
-  <text x="258" y="158" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">block-burst admission</text>
-
-  <!-- broadcast -->
-  <line x1="322" y1="138" x2="352" y2="138" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
-  <rect x="354" y="114" width="104" height="48" fill="var(--paper-2)" stroke="currentColor"/>
-  <text x="406" y="134" font-size="12" fill="currentColor" text-anchor="middle">axis_broadcast</text>
-  <text x="406" y="150" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">1 → 2 streams</text>
-
-  <!-- two PLIO paths -->
-  <polyline points="458,130 486,130 486,100 514,100" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
-  <polyline points="458,146 486,146 486,176 514,176" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
-  <text x="500" y="92" font-size="9" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">PLIO 0</text>
-  <text x="500" y="196" font-size="9" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">PLIO 1</text>
+  <!-- Broadcast to a bank of independent FIFOs. -->
+  <path d="M162 138H183" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
+  <path d="M316 138H343" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
+  <path d="M484 138H513" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
+  <rect x="185" y="106" width="131" height="64" fill="var(--paper-2)" stroke="currentColor"/>
+  <text x="250" y="134" font-size="13" fill="currentColor" text-anchor="middle">Broadcast</text>
+  <text x="250" y="152" font-size="11" fill="currentColor" text-anchor="middle">1 → 13 streams</text>
+  <rect x="345" y="106" width="139" height="64" fill="var(--paper-2)" stroke="currentColor"/>
+  <text x="414" y="134" font-size="13" fill="currentColor" text-anchor="middle">13 input FIFOs</text>
+  <text x="414" y="152" font-size="11" fill="currentColor" text-anchor="middle">Dual clock</text>
 
   <!-- AIE array -->
   <rect x="516" y="76" width="150" height="124" fill="var(--paper-2)" stroke="currentColor"/>
@@ -211,7 +134,7 @@ const DIAGRAMS = {
     <rect x="596" y="140" width="26" height="22"/><rect x="628" y="140" width="26" height="22"/>
   </g>
   <text x="591" y="186" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">4 sequential passes · one per head</text>
+        font-family="IBM Plex Mono, monospace">4 attention heads</text>
 
   <!-- output FIFO -->
   <line x1="666" y1="138" x2="712" y2="138" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
@@ -226,7 +149,7 @@ const DIAGRAMS = {
   <text x="886" y="142" font-size="9" fill="var(--signal)" text-anchor="middle"
         font-family="IBM Plex Mono, monospace">B</text>
   <line x1="896" y1="138" x2="930" y2="138" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow)"/>
-  <text x="944" y="142" font-size="11" fill="currentColor" text-anchor="middle">PS</text>
+  <text x="944" y="142" font-size="11" fill="currentColor" text-anchor="middle">DMA</text>
 
   <!-- measured span -->
   <polyline points="152,222 152,240 886,240 886,222" fill="none" stroke="var(--signal)" stroke-width="1.5"/>
@@ -234,29 +157,15 @@ const DIAGRAMS = {
   <text x="519" y="245" font-size="12.5" fill="var(--signal)" text-anchor="middle"
         font-family="IBM Plex Mono, monospace">A → B = 34.02 µs measured</text>
 
-  <!-- side inputs -->
-  <rect x="16" y="278" width="150" height="42" fill="none" stroke="var(--rule)" stroke-dasharray="3 3"/>
-  <text x="91" y="296" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">Optical transceiver</text>
-  <text x="91" y="311" font-size="9.5" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">live detector-side input</text>
-  <polyline points="166,290 258,290 258,172" fill="none" stroke="var(--rule)" stroke-width="1.5"
-            stroke-dasharray="3 3" marker-end="url(#d-arrow)"/>
-
-  <rect x="716" y="278" width="150" height="42" fill="none" stroke="var(--rule)" stroke-dasharray="3 3"/>
-  <text x="791" y="296" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">PCIe host control</text>
-  <text x="791" y="311" font-size="9.5" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">+ PS-side telemetry</text>
-  <polyline points="791,278 791,172" fill="none" stroke="var(--rule)" stroke-width="1.5"
-            stroke-dasharray="3 3" marker-end="url(#d-arrow)"/>
 </svg>`,
 
 /* -------------------------------------------------------------------------
-   CMS L1 — hardware against simulation. The point of the figure is the gap,
+   CMS L1 — hardware against emulation. The point of the figure is the gap,
    so the gap is the only thing drawn in the signal colour.
    ------------------------------------------------------------------------- */
 'cms-latency': `
 <svg viewBox="0 0 760 176" role="img" xmlns="http://www.w3.org/2000/svg"
-     aria-label="Bar comparison: simulated latency 33.60 microseconds, hardware-measured latency 34.02 microseconds, a gap of 0.42 microseconds or 1.25 percent.">
+     aria-label="Bar comparison: emulated latency 33.60 microseconds, hardware-measured latency 34.02 microseconds, a gap of 0.42 microseconds or 1.25 percent.">
   <!-- axis -->
   <line x1="150" y1="132" x2="700" y2="132" stroke="var(--rule)"/>
   <g font-size="10" fill="currentColor" opacity=".55" font-family="IBM Plex Mono, monospace" text-anchor="middle">
@@ -273,9 +182,9 @@ const DIAGRAMS = {
   </g>
 
   <!-- simulated : 33.60 µs -> 150 + 33.60*13.75 = 611.9 -->
-  <text x="138" y="52" font-size="12" fill="currentColor" text-anchor="end">Simulation</text>
+  <text x="138" y="52" font-size="12" fill="currentColor" text-anchor="end">Emulation</text>
   <text x="138" y="66" font-size="9.5" fill="currentColor" opacity=".55" text-anchor="end"
-        font-family="IBM Plex Mono, monospace">hw_emu + aiesimulator</text>
+        font-family="IBM Plex Mono, monospace">Vitis hw_emu</text>
   <rect x="150" y="34" width="462" height="30" fill="var(--paper-2)" stroke="currentColor"/>
   <text x="600" y="54" font-size="12.5" fill="currentColor" text-anchor="end"
         font-family="IBM Plex Mono, monospace">33.60</text>
@@ -293,7 +202,7 @@ const DIAGRAMS = {
   <line x1="615" y1="84" x2="615" y2="12" stroke="var(--signal)" stroke-width="1.5"/>
   <text x="624" y="18" font-size="12" fill="var(--signal)" font-family="IBM Plex Mono, monospace">+0.42 µs</text>
   <text x="624" y="32" font-size="10.5" fill="var(--signal)" opacity=".8"
-        font-family="IBM Plex Mono, monospace">+1.25 %</text>
+        font-family="IBM Plex Mono, monospace">+1.25%</text>
 </svg>`,
 
 /* -------------------------------------------------------------------------
@@ -367,7 +276,7 @@ const DIAGRAMS = {
         font-family="IBM Plex Mono, monospace">sweep array size, interconnect, II target · rank by cost</text>
 
   <!-- architecture parameters go in on the left -->
-  <polyline points="350,258 316,258 316,122 528,122" fill="none" stroke="var(--signal)"
+  <polyline points="350,258 316,258 316,174 550,174 550,160" fill="none" stroke="var(--signal)"
             stroke-width="1.5" marker-end="url(#d-arrow2s)"/>
   <text x="326" y="200" font-size="10" fill="var(--signal)"
         font-family="IBM Plex Mono, monospace">architecture parameters</text>
@@ -444,7 +353,7 @@ const DIAGRAMS = {
   <rect x="362" y="216" width="118" height="60" fill="var(--paper-2)" stroke="currentColor"/>
   <text x="421" y="243" font-size="12" fill="currentColor" text-anchor="middle">Latch</text>
   <text x="421" y="262" font-size="9" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">holds across brownout</text>
+        font-family="IBM Plex Mono, monospace">stores fault state</text>
 
   <line x1="480" y1="246" x2="524" y2="246" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow3)"/>
 
@@ -458,7 +367,7 @@ const DIAGRAMS = {
   <rect x="690" y="216" width="172" height="60" fill="var(--paper-2)" stroke="var(--signal)" stroke-width="1.5"/>
   <text x="776" y="243" font-size="12.5" fill="currentColor" text-anchor="middle">Safe mode</text>
   <text x="776" y="262" font-size="9" fill="currentColor" opacity=".55" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">survives dead-on-arrival</text>
+        font-family="IBM Plex Mono, monospace">independent of CPU</text>
 
   <!-- watchdog also feeds the chain -->
   <polyline points="278,94 278,150 93,150 93,216" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -494,11 +403,11 @@ const DIAGRAMS = {
   <rect x="200" y="90" width="146" height="82" fill="var(--paper-2)" stroke="currentColor"/>
   <text x="273" y="116" font-size="12" fill="currentColor" text-anchor="middle">Byte-level MUX</text>
   <text x="273" y="134" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">CRC check, static</text>
+        font-family="IBM Plex Mono, monospace">CRC check</text>
   <text x="273" y="148" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">zero-copy buffers</text>
+        font-family="IBM Plex Mono, monospace">static buffers</text>
   <text x="273" y="164" font-size="9" fill="currentColor" opacity=".5" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">&lt; 1 µs / byte in ISR</text>
+        font-family="IBM Plex Mono, monospace">interrupt-driven</text>
 
   <!-- primary -->
   <polyline points="346,110 396,110 396,64 442,64" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#d-arrow4)"/>
@@ -521,10 +430,10 @@ const DIAGRAMS = {
   <rect x="640" y="172" width="164" height="52" fill="var(--paper-2)" stroke="currentColor"/>
   <text x="722" y="194" font-size="12" fill="currentColor" text-anchor="middle">Peer node</text>
   <text x="722" y="210" font-size="9.5" fill="currentColor" opacity=".6" text-anchor="middle"
-        font-family="IBM Plex Mono, monospace">no reset, no reconfigure</text>
+        font-family="IBM Plex Mono, monospace">no reset required</text>
 
   <text x="16" y="252" font-size="10.5" fill="currentColor" opacity=".6"
-        font-family="IBM Plex Mono, monospace">Both transports carry the identical frame, so the switch is invisible above the MUX.</text>
+        font-family="IBM Plex Mono, monospace">SPI and UART use the same frame format.</text>
 </svg>`
 
 };
